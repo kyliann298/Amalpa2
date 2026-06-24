@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amalpa Work Group - Espace Locataire</title>
+    <!-- Intégration d'icônes modernes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            padding-bottom: 70px; /* Espace pour le menu du bas */
+        }
+
+        /* --- ÉCRAN DE BIENVENUE & HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 20px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .header-welcome {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* --- CONTENEUR PRINCIPAL --- */
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- PAGES (Masquées par défaut) --- */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- CARTES & COMPOSANTS --- */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .balance-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        .balance-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        /* --- FORMULAIRES & BOUTONS --- */
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+        }
+
+        .btn-success { background-color: var(--accent); }
+        .btn-success:hover { background-color: #059669; }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #f8fafc;
+        }
+
+        /* --- LISTES (Tickets & Documents) --- */
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-pending { background-color: #fef3c7; color: #d97706; }
+        .badge-success { background-color: #d1fae5; color: #059669; }
+
+        .doc-icon {
+            font-size: 1.5rem;
+            color: #ef4444;
+            margin-right: 15px;
+        }
+
+        /* --- NAV BAR DU BAS --- */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.05);
+            border-top: 1px solid #e2e8f0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 20%;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête fixe -->
+    <header>
+        <div class="header-logo">Amalpa Work Group</div>
+        <div class="header-welcome">Bonjour, Résidence Horizon - Appt 4B</div>
+    </header>
+
+    <div class="container">
+
+        <!-- PAGE 1 : TABLEAU DE BORD -->
+        <div id="home" class="page active">
+            <div class="balance-box">
+                <div class="balance-title">Solde actuel du loyer</div>
+                <div class="balance-amount">0,00 €</div>
+                <div style="font-size: 0.85rem; opacity: 0.8;">Prochain prélèvement : 1er Juillet 2026</div>
+            </div>
+
+            <h2><i class="fa-solid fa-circle-info"></i> Informations Logement</h2>
+            <div class="card">
+                <p style="margin-bottom: 8px;"><strong>Adresse :</strong> 14 Rue de la Paix, Paris</p>
+                <p style="margin-bottom: 8px;"><strong>Bailleur :</strong> Amalpa Management</p>
+                <p><strong>Type :</strong> T3 - 65 m²</p>
+            </div>
+
+            <h2><i class="fa-solid fa-bell"></i> Dernier message</h2>
+            <div class="card" style="border-left: 4px solid var(--secondary);">
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 5px;">Aujourd'hui</p>
+                <p>La maintenance annuelle des chaudières aura lieu le vendredi 26 juin. Merci de laisser l'accès.</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2 : PAIEMENT -->
+        <div id="payment" class="page">
+            <h2><i class="fa-solid fa-credit-card"></i> Paiement du Loyer</h2>
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <p style="color: var(--text-light);">Montant du loyer mensuel</p>
+                    <p style="font-size: 1.8rem; font-weight: 700; color: var(--primary);">850,00 €</p>
+                </div>
+                <div class="form-group">
+                    <label>Mode de paiement</label>
+                    <select>
+                        <option>Carte Bancaire (En ligne)</option>
+                        <option>Prélèvement SEPA automatique</option>
+                    </select>
+                </div>
+                <button class="btn btn-success" onclick="alert('Redirection sécurisée vers la plateforme de paiement...')">
+                    <i class="fa-solid fa-lock"></i> Payer mon loyer
+                </button>
+            </div>
+
+            <h2>Historique des paiements</h2>
+            <div class="card">
+                <div class="list-item">
+                    <div>
+                        <p style="font-weight: 600;">Loyer Juin 2026</p>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Payé le 02/06/2026</p>
+                    </div>
+                    <span class="badge badge-success">Validé</span>
+                </div>
+                <div class="list-item">
+                    <div>
+                        <p style="font-weight: 600;">Loyer Mai 2026</p>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Payé le 04/05/2026</p>
+                    </div>
+                    <span class="badge badge-success">Validé</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3 : MAINTENANCE -->
+        <div id="maintenance" class="page">
+            <h2><i class="fa-solid fa-wrench"></i> Signaler un problème</h2>
+            <div class="card">
+                <form id="ticketForm" onsubmit="addTicket(event)">
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select id="ticketCategory">
+                            <option>Plomberie</option>
+                            <option>Électricité</option>
+                            <option>Chauffage / Eau chaude</option>
+                            <option>Serrurerie / Portes</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description du problème</label>
+                        <textarea id="ticketDesc" rows="3" placeholder="Expliquez le problème en quelques mots..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Envoyer la demande</button>
+                </form>
+            </div>
+
+            <h2>Mes demandes en cours</h2>
+            <div class="card" id="ticketsList">
+                <div class="list-item">
+                    <div>
+                        <p style="font-weight: 600;">Fuite sous l'évier (Plomberie)</p>
+                        <p style="font-size: 0.85rem; color: var(--text-light);">Créée le 20/06/2026</p>
+                    </div>
+                    <span class="badge badge-pending">En cours</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4 : DOCUMENTS -->
+        <div id="documents" class="page">
+            <h2><i class="fa-solid fa-file-invoice"></i> Mes Documents</h2>
+            <div class="card">
+                <div class="list-item" style="cursor: pointer;" onclick="alert('Téléchargement du contrat de bail...')">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fa-solid fa-file-pdf doc-icon"></i>
+                        <div>
+                            <p style="font-weight: 600;">Contrat de Bail.pdf</p>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Signé le 12/01/2025</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color: var(--secondary);"></i>
+                </div>
+                
+                <div class="list-item" style="cursor: pointer;" onclick="alert('Téléchargement de la dernière quittance...')">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fa-solid fa-file-pdf doc-icon"></i>
+                        <div>
+                            <p style="font-weight: 600;">Quittance_Juin_2026.pdf</p>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Disponible</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color: var(--secondary);"></i>
+                </div>
+
+                <div class="list-item" style="cursor: pointer;" onclick="alert('Téléchargement du règlement intérieur...')">
+                    <div style="display: flex; align-items: center;">
+                        <i class="fa-solid fa-file-pdf doc-icon"></i>
+                        <div>
+                            <p style="font-weight: 600;">Reglement_Interieur.pdf</p>
+                            <p style="font-size: 0.85rem; color: var(--text-light);">Règles de la copropriété</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-download" style="color: var(--secondary);"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Barre de navigation basse interactive -->
+    <nav class="navbar">
+        <div class="nav-item active" onclick="switchPage('home', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>Accueil</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('payment', this)">
+            <i class="fa-solid fa-wallet"></i>
+            <span>Paiement</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('maintenance', this)">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>Tickets</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('documents', this)">
+            <i class="fa-solid fa-folder-open"></i>
+            <span>Docs</span>
+        </div>
+    </nav>
+
+    <!-- Script logique pour faire fonctionner l'application -->
+    <script>
+        // Fonction pour changer de page
+        function switchPage(pageId, element) {
+            // Masquer toutes les pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Désactiver tous les onglets du menu
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Afficher la page sélectionnée et activer l'onglet
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+            
+            // Remonter en haut automatiquement
+            window.scrollTo(0, 0);
+        }
+
+        // Fonction dynamique pour ajouter un ticket de maintenance
+        function addTicket(event) {
+            event.preventDefault();
+            
+            const category = document.getElementById('ticketCategory').value;
+            const desc = document.getElementById('ticketDesc').value;
+            const list = document.getElementById('ticketsList');
+            
+            // Création de l'élément HTML pour le nouveau ticket
+            const newItem = document.createElement('div');
+            newItem.className = 'list-item';
+            newItem.style.animation = 'fadeIn 0.5s ease-in-out';
+            newItem.innerHTML = `
+                <div>
+                    <p style="font-weight: 600;">${desc} (${category})</p>
+                    <p style="font-size: 0.85rem; color: var(--text-light);">Créée aujourd'hui</p>
+                </div>
+                <span class="badge badge-pending">En attente</span>
+            `;
+            
+            // Ajouter au début de la liste
+            list.insertBefore(newItem, list.firstChild);
+            
+            // Réinitialiser le formulaire
+            document.getElementById('ticketForm').reset();
+            alert('Votre demande de maintenance a bien été transmise à Amalpa Work Group !');
+        }
+    </script>
+</body>
+</html>
